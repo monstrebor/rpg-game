@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dd05duod82sx2" path="res://world/grass.gd" id="1_6gvtj"]
 [ext_resource type="Texture2D" uid="uid://yt205emr45ds" path="res://world/grass.png" id="1_44d1o"]
+[ext_resource type="PackedScene" uid="uid://ilbwnqdw80kl" path="res://effects/grass_effect.tscn" id="2_aervy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0lli"]
 size = Vector2(11, 11)
 
 [node name="Grass" type="Node2D" unique_id=474118413]
 script = ExtResource("1_6gvtj")
+GRASS_EFFECT = ExtResource("2_aervy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=300481067]
 texture = ExtResource("1_44d1o")
