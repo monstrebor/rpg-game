@@ -3,6 +3,15 @@
 [ext_resource type="Script" uid="uid://va3f5m1jdvaj" path="res://enemies/bat_enemy.gd" id="1_5gx0a"]
 [ext_resource type="Texture2D" uid="uid://cqtj20rdh7vjl" path="res://enemies/bat.png" id="1_e7gs6"]
 [ext_resource type="Texture2D" uid="uid://b2ohmfavkxl0j" path="res://shadows/small_shadow.png" id="2_5gx0a"]
+[ext_resource type="Script" uid="uid://br80bpnciqflq" path="res://stats.gd" id="2_erta8"]
+[ext_resource type="Script" uid="uid://dajaq153ibh8n" path="res://damage_boxes/hurtbox.gd" id="4_grp10"]
+[ext_resource type="Script" uid="uid://bgdj1xv8a5vox" path="res://damage_boxes/hitbox.gd" id="6_ww8v4"]
+
+[sub_resource type="Resource" id="Resource_1ivwu"]
+script = ExtResource("2_erta8")
+health = 3
+max_health = 3
+metadata/_custom_type_script = "uid://br80bpnciqflq"
 
 [sub_resource type="Animation" id="Animation_grp10"]
 length = 0.001
@@ -17,6 +26,30 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:collision_mask")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
 }
 
 [sub_resource type="Animation" id="Animation_erta8"]
@@ -37,10 +70,52 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3, 4]
 }
 
+[sub_resource type="Animation" id="Animation_ww8v4"]
+resource_name = "hit"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:collision_mask")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 5]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ww8v4"]
 _data = {
 &"RESET": SubResource("Animation_grp10"),
-&"fly": SubResource("Animation_erta8")
+&"fly": SubResource("Animation_erta8"),
+&"hit": SubResource("Animation_ww8v4")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b0lli"]
@@ -48,6 +123,9 @@ radius = 4.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_grp10"]
 animation = &"fly"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ww8v4"]
+animation = &"hit"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_erta8"]
 animation = &"fly"
@@ -57,31 +135,48 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_boacx"]
 advance_mode = 2
-advance_expression = "is_player_in_range()"
+advance_expression = "can_see_player()"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f4281"]
-advance_expression = "not is_player_in_range()"
+advance_mode = 2
+advance_expression = "not can_see_player()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v72ps"]
+advance_mode = 2
+advance_expression = "velocity == Vector2(0, 0)"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_v72ps"]
-states/Chase/node = SubResource("AnimationNodeAnimation_grp10")
-states/Chase/position = Vector2(464, 214)
-states/Idle/node = SubResource("AnimationNodeAnimation_erta8")
-states/Idle/position = Vector2(464, 100)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ww8v4"), "Idle", "Chase", SubResource("AnimationNodeStateMachineTransition_boacx"), "Chase", "Idle", SubResource("AnimationNodeStateMachineTransition_f4281")]
+states/ChaseState/node = SubResource("AnimationNodeAnimation_grp10")
+states/ChaseState/position = Vector2(464, 214)
+states/HitState/node = SubResource("AnimationNodeAnimation_ww8v4")
+states/HitState/position = Vector2(652, 100)
+states/IdleState/node = SubResource("AnimationNodeAnimation_erta8")
+states/IdleState/position = Vector2(464, 100)
+transitions = ["Start", "IdleState", SubResource("AnimationNodeStateMachineTransition_ww8v4"), "IdleState", "ChaseState", SubResource("AnimationNodeStateMachineTransition_boacx"), "ChaseState", "IdleState", SubResource("AnimationNodeStateMachineTransition_f4281"), "HitState", "IdleState", SubResource("AnimationNodeStateMachineTransition_v72ps")]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_b0lli"]
-graph_offset = Vector2(144, 67)
 nodes/output/position = Vector2(600, 180)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_v72ps")
 nodes/StateMachine/position = Vector2(300, 140)
 node_connections = [&"output", 0, &"StateMachine"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_028db"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0lpwp"]
+radius = 4.0
+
 [node name="BatEnemy" type="CharacterBody2D" unique_id=1868119406]
+y_sort_enabled = true
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
 script = ExtResource("1_5gx0a")
+stats = SubResource("Resource_1ivwu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=19882612]
 texture = ExtResource("1_e7gs6")
-offset = Vector2(0, -4)
+offset = Vector2(-1, -4)
 hframes = 5
 
 [node name="ShadowSprite2D" type="Sprite2D" parent="." unique_id=752351123]
@@ -95,10 +190,34 @@ libraries/ = SubResource("AnimationLibrary_ww8v4")
 autoplay = &"fly"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=229196934]
-position = Vector2(0, -4)
+position = Vector2(0, -1)
 shape = SubResource("CircleShape2D_b0lli")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1526834251]
 tree_root = SubResource("AnimationNodeBlendTree_b0lli")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1292994783]
+target_position = Vector2(8, 0)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=983465521]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("4_grp10")
+metadata/_custom_type_script = "uid://dajaq153ibh8n"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=217357346]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_028db")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=124690444]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("6_ww8v4")
+metadata/_custom_type_script = "uid://bgdj1xv8a5vox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=657414348]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_0lpwp")
+debug_color = Color(0.99607843, 0, 0, 0.41960785)

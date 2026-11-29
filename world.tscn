@@ -5,12 +5,32 @@
 [ext_resource type="TileSet" uid="uid://n6md4hexdve6" path="res://world/dirt_tileset.tres" id="2_dwbse"]
 [ext_resource type="TileSet" uid="uid://c84tki7oyqq1y" path="res://world/cliff_tileset.tres" id="3_pkg7o"]
 [ext_resource type="PackedScene" uid="uid://c8ipbbn7tpae3" path="res://world/bush.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://1dxwwy53sjj3" path="res://enemies/orc_enemy.tscn" id="3_wse8f"]
 [ext_resource type="PackedScene" uid="uid://b7j88rvb3ut0" path="res://world/tree.tscn" id="4_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://du4rsnv0e68c0" path="res://enemies/bat_enemy.tscn" id="4_gbfbk"]
 [ext_resource type="PackedScene" uid="uid://crydvlgoghd73" path="res://world/grass.tscn" id="7_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://6nc5ft8mijn1" path="res://enemies/demon_enemy.tscn" id="9_ioo17"]
 
 [node name="World" type="Node2D" unique_id=138129680]
 y_sort_enabled = true
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1905937191]
+y_sort_enabled = true
+
+[node name="DemonEnemy" parent="Enemies" unique_id=393087053 instance=ExtResource("9_ioo17")]
+position = Vector2(22, 46)
+
+[node name="BatEnemy" parent="Enemies" unique_id=1868119406 instance=ExtResource("4_gbfbk")]
+position = Vector2(49, 81)
+
+[node name="BatEnemy2" parent="Enemies" unique_id=1152659717 instance=ExtResource("4_gbfbk")]
+position = Vector2(133, 158)
+
+[node name="BatEnemy3" parent="Enemies" unique_id=990963426 instance=ExtResource("4_gbfbk")]
+position = Vector2(84, 123)
+
+[node name="OrcEnemy" parent="Enemies" unique_id=1264208027 instance=ExtResource("3_wse8f")]
+position = Vector2(21, 117)
 
 [node name="GroundLayer" type="Node2D" parent="." unique_id=959166356]
 z_index = -10
@@ -32,16 +52,8 @@ tile_set = ExtResource("2_dwbse")
 tile_map_data = PackedByteArray("AAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAABAAAAAAADAAQAAAACAAAAAAADAAUAAAACAAEAAAACAAUAAAABAAEAAAABAAUAAAABAAEAAAAAAAUAAAAGAAIAAAABAAYAAAABAAIAAAACAAYAAAABAAIAAAADAAYAAAAFAAMAAAAAAAYAAAABAAIAAAAJAAMAAAACAAEAAAAIAAMAAAAAAAEAAAAIAAQAAAAAAAIAAAAJAAQAAAAJAAAAAAAJAAUAAAAAAAIAAAAKAAUAAAACAAIAAAAKAAQAAAACAAAAAAAIAAAAAAAGAAIAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAIAAAAIAAEAAAAGAAEAAAAJAAEAAAABAAEAAAAJAAAAAAABAAEAAAAKAAAAAAABAAEAAAALAAAAAAAFAAEAAAALAAEAAAACAAEAAAAKAAEAAAABAAEAAAAMAAAAAAACAAIAAAAMAP//AAACAAEAAAALAP//AAABAAEAAAAKAP//AAABAAEAAAAJAP//AAAGAAIAAAAIAP//AAAAAAAAAAAIAAIAAAAAAAEAAAAJAAIAAAAFAAEAAAAKAAIAAAABAAIAAAALAAIAAAACAAIAAAAAAP//AAAFAAEAAAABAP//AAABAAIAAAACAP//AAACAAIAAAACAP7/AAAFAAAAAAADAP7/AAACAAMAAAABAP7/AAABAAAAAAAAAP7/AAABAAAAAAD///7/AAABAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAEAAAD+/wAAAAAAAAEAAAD//wAAAAAFAAEAAAD/////AAABAAEAAAAJAP7/AAAAAAAAAAAKAP7/AAABAAAAAAALAP7/AAABAAAAAAAMAP7/AAACAAAAAAAEAAYAAAACAAMAAAD//wYAAAABAAIAAAD+/wYAAAAAAAIAAAD+/wUAAAAAAAAAAAD//wUAAAABAAAAAAAAAAAAAAACAAIAAAD+/wEAAAAEAAEAAAD+/wIAAAADAAIAAAD//wEAAAACAAIAAAA=")
 tile_set = ExtResource("3_pkg7o")
 
-[node name="Enemies" type="Node2D" parent="." unique_id=1905937191]
-
-[node name="BatEnemy" parent="Enemies" unique_id=1868119406 instance=ExtResource("4_gbfbk")]
-position = Vector2(49, 81)
-
-[node name="BatEnemy2" parent="Enemies" unique_id=1152659717 instance=ExtResource("4_gbfbk")]
-position = Vector2(169, 150)
-
 [node name="Player" parent="." unique_id=1768781849 instance=ExtResource("1_f3sb7")]
-position = Vector2(156, 81)
+position = Vector2(165, 75)
 
 [node name="Bushes" type="Node2D" parent="." unique_id=1016485163]
 y_sort_enabled = true
