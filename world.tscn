@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://du4rsnv0e68c0" path="res://enemies/bat_enemy.tscn" id="4_gbfbk"]
 [ext_resource type="PackedScene" uid="uid://crydvlgoghd73" path="res://world/grass.tscn" id="7_pkg7o"]
 [ext_resource type="PackedScene" uid="uid://6nc5ft8mijn1" path="res://enemies/demon_enemy.tscn" id="9_ioo17"]
+[ext_resource type="PackedScene" uid="uid://lercpflql6pu" path="res://ui/hearts_ui.tscn" id="11_ic0uy"]
+[ext_resource type="AudioStream" uid="uid://cdho3wuhbma3r" path="res://music_and_sounds/music.mp3" id="12_k3n1d"]
+[ext_resource type="PackedScene" uid="uid://es2gnqt5dl4w" path="res://pauser.tscn" id="13_2o6r5"]
 
 [node name="World" type="Node2D" unique_id=138129680]
 y_sort_enabled = true
@@ -134,3 +137,20 @@ position = Vector2(104, 18)
 
 [node name="Tree2" parent="Trees" unique_id=1612468476 instance=ExtResource("4_aqk2v")]
 position = Vector2(54, 151)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1194123087]
+
+[node name="HeartsUI" parent="UI" unique_id=646161428 instance=ExtResource("11_ic0uy")]
+offset_left = 13.999999
+offset_top = 8.999999
+offset_right = 54.0
+offset_bottom = 49.0
+scale = Vector2(1.4400007, 1.4800001)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1252174208]
+stream = ExtResource("12_k3n1d")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="Pauser" parent="." unique_id=1466614069 instance=ExtResource("13_2o6r5")]

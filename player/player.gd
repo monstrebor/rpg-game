@@ -12,6 +12,7 @@ var last_input_vector: = Vector2.DOWN
 @onready var playback = animation_tree.get("parameters/StateMachine/playback") as AnimationNodeStateMachinePlayback
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var blink_animation_player: AnimationPlayer = $BlinkAnimationPlayer
+@onready var hurt_audio_stream_player: AudioStreamPlayer = $HurtAudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("player")
@@ -31,6 +32,7 @@ func die() ->void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 	
 func take_hit(other_hitbox: Hitbox) -> void:
+	hurt_audio_stream_player.play()
 	stats.health -= other_hitbox.damage
 	blink_animation_player.play("blink")
 

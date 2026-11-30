@@ -221,3 +221,6 @@ metadata/_custom_type_script = "uid://bgdj1xv8a5vox"
 position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_0lpwp")
 debug_color = Color(0.99607843, 0, 0, 0.41960785)
+
+[node name="Center" type="Marker2D" parent="." unique_id=346972031]
+position = Vector2(0, -6)
