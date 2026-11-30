@@ -138,8 +138,6 @@ advance_mode = 2
 advance_expression = "can_see_player()"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f4281"]
-advance_mode = 2
-advance_expression = "not can_see_player()"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v72ps"]
 advance_mode = 2
@@ -155,6 +153,7 @@ states/IdleState/position = Vector2(464, 100)
 transitions = ["Start", "IdleState", SubResource("AnimationNodeStateMachineTransition_ww8v4"), "IdleState", "ChaseState", SubResource("AnimationNodeStateMachineTransition_boacx"), "ChaseState", "IdleState", SubResource("AnimationNodeStateMachineTransition_f4281"), "HitState", "IdleState", SubResource("AnimationNodeStateMachineTransition_v72ps")]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_b0lli"]
+graph_offset = Vector2(-89.707214, -37.970085)
 nodes/output/position = Vector2(600, 180)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_v72ps")
 nodes/StateMachine/position = Vector2(300, 140)
@@ -224,3 +223,10 @@ debug_color = Color(0.99607843, 0, 0, 0.41960785)
 
 [node name="Center" type="Marker2D" parent="." unique_id=346972031]
 position = Vector2(0, -6)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1580872981]
+position = Vector2(0, -6)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Marker2D" unique_id=1438500874]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
