@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://byo44armfnx3n"]
+
+[ext_resource type="Script" uid="uid://dhb3tu8fmspnm" path="res://scripts/inventory/item_slot.gd" id="1_8x46w"]
+[ext_resource type="Texture2D" uid="uid://dmxk32c4e1ww1" path="res://icon.svg" id="2_lual2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0lli"]
+bg_color = Color(0.15487596, 0.154876, 0.15487587, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35531354, 0.3553136, 0.35531336, 1)
+
+[node name="ItemSlot" type="PanelContainer" unique_id=1855270012]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b0lli")
+script = ExtResource("1_8x46w")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1191705894]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer" unique_id=1774556284]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_lual2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="MarginContainer" unique_id=128129406]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "1"

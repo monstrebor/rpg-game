@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bjva38syrh8d6"]
+
+[ext_resource type="PackedScene" uid="uid://dw3oxtb3pvwdf" path="res://scenes/inventory/inventory_grid.tscn" id="1_o5qli"]
+
+[node name="Main" type="Node2D" unique_id=1809079630]
+
+[node name="InventoryGrid" parent="." unique_id=746713045 instance=ExtResource("1_o5qli")]

@@ -49,11 +49,11 @@ position = Vector2(21, 117)
 z_index = -10
 
 [node name="Parallax2D" type="Parallax2D" parent="GroundLayer" unique_id=256047135]
-repeat_size = Vector2(420, 292)
+repeat_size = Vector2(600, 300)
 
 [node name="GrassBackground" type="TextureRect" parent="GroundLayer/Parallax2D" unique_id=1840338906]
-offset_right = 520.0
-offset_bottom = 292.0
+offset_right = 600.0
+offset_bottom = 300.0
 texture = ExtResource("1_fj7yv")
 stretch_mode = 1
 

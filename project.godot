@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="rpg-game"
-run/main_scene="res://world.tscn"
+run/main_scene="uid://bjva38syrh8d6"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,8 +21,8 @@ buses/default_bus_layout="uid://dwqqijy35k083"
 
 [display]
 
-window/size/viewport_width=520
-window/size/viewport_height=280
+window/size/viewport_width=620
+window/size/viewport_height=380
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
