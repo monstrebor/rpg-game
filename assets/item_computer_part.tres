@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dic7taawid8k"]
+
+[ext_resource type="Texture2D" uid="uid://dhjxxuwd05sic" path="res://assets/icons/genericItem_color_076.png" id="1_3t1gm"]
+[ext_resource type="Script" uid="uid://c1a7gyoxgq7sm" path="res://scripts/inventory/item_data.gd" id="1_xxpvp"]
+
+[resource]
+script = ExtResource("1_xxpvp")
+id = &"computer_part"
+display_name = "Computer Part"
+description = "For making technology items."
+icon = ExtResource("1_3t1gm")
+category = 3
+max_stack_size = 99
+metadata/_custom_type_script = "uid://c1a7gyoxgq7sm"

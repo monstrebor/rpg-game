@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bnv57mt05sp2o"]
+
+[ext_resource type="Texture2D" uid="uid://cefyei7gtuqgl" path="res://assets/icons/genericItem_color_021.png" id="1_56ife"]
+[ext_resource type="Script" uid="uid://c1a7gyoxgq7sm" path="res://scripts/inventory/item_data.gd" id="2_78ajq"]
+
+[resource]
+script = ExtResource("2_78ajq")
+id = &"pickaxe"
+display_name = "Pickaxe"
+description = "Use for mining or as weapon."
+icon = ExtResource("1_56ife")
+category = 0
+metadata/_custom_type_script = "uid://c1a7gyoxgq7sm"

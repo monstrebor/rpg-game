@@ -4,7 +4,7 @@ extends PanelContainer
 @onready var icon: TextureRect = $MarginContainer/Icon
 @onready var quantity_label: Label = $MarginContainer/QuantityLabel
 
-var item_data = null
+var item_data: ItemData = null
 var quantity: int = 0
 var _default_style: StyleBoxFlat
 
@@ -18,7 +18,12 @@ func refresh() -> void:
 		quantity_label.visible = false
 		quantity_label.text = ""
 		return
+		
 	icon.texture = item_data.icon
 	quantity_label.visible = true
 	quantity_label.text = str(quantity) if quantity > 1 else ""
 		
+func set_item(data: ItemData, qty: int = 1) -> void:
+	item_data = data
+	quantity = qty
+	refresh()

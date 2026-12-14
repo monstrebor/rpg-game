@@ -16,3 +16,16 @@ func _build_slots() -> void:
 	for i: int in slot_count:
 		var slot: ItemSlot = SLOT_SCENE.instantiate()
 		slot_grid.add_child(slot)
+
+	#TODO: DELETE AFTER TESTING
+	var slot_zero: ItemSlot = slot_grid.get_child(0) as ItemSlot
+	var health_potion: ItemData = ItemDatabase.get_item(&"health_potion")
+	slot_zero.set_item(health_potion, 3)
+	
+	var slot_four: ItemSlot = slot_grid.get_child(4) as ItemSlot
+	var pickaxe: ItemData = ItemDatabase.get_item(&"pickaxe")
+	slot_four.set_item(pickaxe)
+
+	var slot_nine: ItemSlot = slot_grid.get_child(9) as ItemSlot
+	var computer_part: ItemData = ItemDatabase.get_item(&"computer_part")
+	slot_nine.set_item(computer_part, 50)

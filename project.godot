@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 buses/default_bus_layout="uid://dwqqijy35k083"
 
+[autoload]
+
+ItemDatabase="*uid://bi5bilean8t5t"
+
 [display]
 
 window/size/viewport_width=620

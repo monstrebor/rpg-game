@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cu6c1qs482dq7"]
+
+[ext_resource type="Texture2D" uid="uid://b6gvmbesqrkft" path="res://assets/icons/genericItem_color_108.png" id="1_g0j0a"]
+[ext_resource type="Script" uid="uid://c1a7gyoxgq7sm" path="res://scripts/inventory/item_data.gd" id="1_q6oxh"]
+
+[resource]
+script = ExtResource("1_q6oxh")
+id = &"health_potion"
+display_name = "Health Potion"
+description = "Restore 30 HP when consumed."
+icon = ExtResource("1_g0j0a")
+category = 2
+max_stack_size = 10
+metadata/_custom_type_script = "uid://c1a7gyoxgq7sm"
