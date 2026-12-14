@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dbhtw2nldn5h4"]
+
+[ext_resource type="Texture2D" uid="uid://bp23ttmdkjkw" path="res://assets/icons/genericItem_color_020.png" id="1_5fx2q"]
+[ext_resource type="Script" uid="uid://c1a7gyoxgq7sm" path="res://scripts/inventory/item_data.gd" id="1_wejew"]
+
+[resource]
+script = ExtResource("1_wejew")
+id = &"axe"
+display_name = "Axe"
+description = "Use for cutting down trees."
+icon = ExtResource("1_5fx2q")
+category = 0
+metadata/_custom_type_script = "uid://c1a7gyoxgq7sm"

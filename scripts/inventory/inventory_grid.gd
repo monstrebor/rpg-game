@@ -29,3 +29,7 @@ func _build_slots() -> void:
 	var slot_nine: ItemSlot = slot_grid.get_child(9) as ItemSlot
 	var computer_part: ItemData = ItemDatabase.get_item(&"computer_part")
 	slot_nine.set_item(computer_part, 50)
+	
+	var slot_one: ItemSlot = slot_grid.get_child(1) as ItemSlot
+	var axe: ItemData = ItemDatabase.get_item(&"axe")
+	slot_one.set_item(axe)
