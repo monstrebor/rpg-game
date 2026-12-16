@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://dwqqijy35k083"
 [autoload]
 
 ItemDatabase="*uid://bi5bilean8t5t"
+InventoryManager="*uid://dpqv043cm8qdx"
 
 [display]
 

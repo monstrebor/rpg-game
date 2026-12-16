@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://co2f2c7dhdjv5"]
+
+[ext_resource type="Script" uid="uid://cqxil5fyk4ng8" path="res://scripts/inventory/drag_ghost.gd" id="1_7naqv"]
+
+[node name="DragGhost" type="CanvasLayer" unique_id=1227320489]
+layer = 10
+script = ExtResource("1_7naqv")
+
+[node name="DragIcon" type="TextureRect" parent="." unique_id=92073948]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

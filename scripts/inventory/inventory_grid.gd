@@ -33,3 +33,12 @@ func _build_slots() -> void:
 	var slot_one: ItemSlot = slot_grid.get_child(1) as ItemSlot
 	var axe: ItemData = ItemDatabase.get_item(&"axe")
 	slot_one.set_item(axe)
+	
+func _input(event: InputEvent) -> void:
+	if not event is InputEventMouseButton:
+		return
+	
+	var mb := event as InputEventMouseButton
+	if mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
+		if InventoryManager.held_item != null:
+			InventoryManager.cancel_pickup()

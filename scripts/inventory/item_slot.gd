@@ -27,3 +27,12 @@ func set_item(data: ItemData, qty: int = 1) -> void:
 	item_data = data
 	quantity = qty
 	refresh()
+	
+func _gui_input(event: InputEvent) -> void:
+	if not event is InputEventMouseButton:
+		return
+		
+	var mb := event as InputEventMouseButton
+	if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
+		if InventoryManager.held_item == null:
+			InventoryManager.pickup(self)

@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bjva38syrh8d6"]
 
 [ext_resource type="PackedScene" uid="uid://dw3oxtb3pvwdf" path="res://scenes/inventory/inventory_grid.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://co2f2c7dhdjv5" path="res://scenes/inventory/drag_ghost.tscn" id="2_0wfyh"]
 
 [node name="Main" type="Node2D" unique_id=1809079630]
 
 [node name="InventoryGrid" parent="." unique_id=746713045 instance=ExtResource("1_o5qli")]
+
+[node name="DragGhost" parent="." unique_id=1227320489 instance=ExtResource("2_0wfyh")]
