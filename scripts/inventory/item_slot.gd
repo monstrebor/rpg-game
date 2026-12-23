@@ -36,3 +36,26 @@ func _gui_input(event: InputEvent) -> void:
 	if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
 		if InventoryManager.held_item == null:
 			InventoryManager.pickup(self)
+
+
+func _on_mouse_entered() -> void:
+	InventoryManager.set_hovered(self)
+	if InventoryManager.held_item == null:
+		return
+	var can_stack: bool = (
+		item_data != null
+		and item_data.id == InventoryManager.held_item.id
+		and quantity < item_data.max_stack_size
+	)
+	var style: StyleBoxFlat = _default_style.duplicate()
+	style.border_color = Color("#ADD8E6") if can_stack else Color("#2E86C1")
+	add_theme_stylebox_override("panel", style)
+	
+
+func _on_mouse_exited() -> void:
+	InventoryManager.clear_hovered(self)
+	reset_highlight()
+	
+func reset_highlight() -> void:
+	add_theme_stylebox_override("panel", _default_style)
+	

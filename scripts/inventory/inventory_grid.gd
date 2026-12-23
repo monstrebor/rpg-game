@@ -22,6 +22,9 @@ func _build_slots() -> void:
 	var health_potion: ItemData = ItemDatabase.get_item(&"health_potion")
 	slot_zero.set_item(health_potion, 3)
 	
+	var slot_two: ItemSlot = slot_grid.get_child(2) as ItemSlot
+	slot_two.set_item(health_potion, 8)
+	
 	var slot_four: ItemSlot = slot_grid.get_child(4) as ItemSlot
 	var pickaxe: ItemData = ItemDatabase.get_item(&"pickaxe")
 	slot_four.set_item(pickaxe)
