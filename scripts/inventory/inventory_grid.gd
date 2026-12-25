@@ -37,6 +37,21 @@ func _build_slots() -> void:
 	var axe: ItemData = ItemDatabase.get_item(&"axe")
 	slot_one.set_item(axe)
 	
+func sort_by_name() -> void:
+	var filled: Array[Dictionary] = []
+	for slot: ItemSlot in slot_grid.get_children():
+		if slot.item_data != null:
+			filled.append({ "data": slot.item_data, "qty": slot.quantity })
+			slot.set_item(null, 0)
+			
+	filled.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: 
+		return a["data"].display_name < b["data"].display_name)
+		
+	var slots: Array = slot_grid.get_children()
+	for i: int in filled.size():
+		(slots[i] as ItemSlot).set_item(filled[i]["data"], filled[i]["qty"])
+	
+	
 func _input(event: InputEvent) -> void:
 	if not event is InputEventMouseButton:
 		return

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dw3oxtb3pvwdf"]
 
-[ext_resource type="Script" uid="uid://cw25j3jk87c43" path="res://scripts/inventory/inventory_grid.gd" id="1_ab8g4"]
+[ext_resource type="Script" uid="uid://650qe3rt5qiq" path="res://scripts/inventory/inventory_controller.gd" id="1_ab8g4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0lli"]
 content_margin_left = 12.0
@@ -36,3 +36,9 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 0
 columns = 7
+
+[node name="SortButton" type="Button" parent="VBoxContainer" unique_id=157085512]
+layout_mode = 2
+text = "	Sort"
+
+[connection signal="pressed" from="VBoxContainer/SortButton" to="." method="sort_by_name"]
