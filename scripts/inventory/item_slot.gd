@@ -36,6 +36,11 @@ func _gui_input(event: InputEvent) -> void:
 	if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
 		if InventoryManager.held_item == null:
 			InventoryManager.pickup(self)
+			
+	if mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
+		if InventoryManager.held_item == null:
+			InventoryManager.pickup_split(self)
+			get_viewport().set_input_as_handled()
 
 
 func _on_mouse_entered() -> void:
